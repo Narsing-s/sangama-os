@@ -1,0 +1,1 @@
+# API conventions\n\nBase path /api/v1. Validate untrusted input at the boundary and return stable machine-readable error codes. Add authentication, tenant context, object authorization, pagination, rate limits, request IDs and OpenAPI before public production use. Current routes: GET /health, GET /api/v1, POST /api/v1/issues (validation only; returns NOT_CONFIGURED).
