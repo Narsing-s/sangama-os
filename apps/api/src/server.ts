@@ -1,1 +1,20 @@
-import Fastify from 'fastify';import cors from '@fastify/cors';import{z}from'zod';const app=Fastify({logger:true,trustProxy:true});await app.register(cors,{origin:process.env.WEB_ORIGIN||'http://localhost:5173',credentials:true});const schema=z.object({title:z.string().trim().min(5).max(180),description:z.string().max(5000).optional(),category:z.enum(['Infrastructure','Environment','Public services','Safety','Community']),priority:z.enum(['low','medium','high','urgent']).default('medium')});app.get('/health',async()=>({status:'ok',service:'sangama-api',version:'0.1.0'}));app.get('/api/v1',async()=>({name:'Sangama OS API',version:'v1',status:'foundation'}));app.post('/api/v1/issues',async(req,reply)=>{const parsed=schema.safeParse(req.body);if(!parsed.success)return reply.code(400).send({error:'VALIDATION_ERROR',details:parsed.error.flatten()});return reply.code(501).send({error:'NOT_CONFIGURED',message:'Authentication, tenant authorization and persistence must be configured before publishing.'})});try{await app.listen({host:process.env.API_HOST||'0.0.0.0',port:Number(process.env.API_PORT||4000)})}catch(e){app.log.error(e);process.exit(1)}
+import { buildApp } from './app.js';
+
+const app = buildApp();
+const port = Number(process.env.API_PORT || 4000);
+const host = process.env.API_HOST || '0.0.0.0';
+
+try {
+  await app.listen({ host, port });
+} catch (error) {
+  app.log.error(error);
+  process.exit(1);
+}
+
+const shutdown = async (signal: string) => {
+  app.log.info({ signal }, 'Shutting down Sangama API');
+  await app.close();
+  process.exit(0);
+};
+process.on('SIGINT', () => void shutdown('SIGINT'));
+process.on('SIGTERM', () => void shutdown('SIGTERM'));
