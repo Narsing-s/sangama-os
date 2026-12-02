@@ -1,0 +1,1 @@
+import{z}from'zod';export const issueCreateSchema=z.object({title:z.string().trim().min(5).max(180),description:z.string().trim().max(5000).optional(),category:z.enum(['Infrastructure','Environment','Public services','Safety','Community']),priority:z.enum(['low','medium','high','urgent']).default('medium')});export type IssueCreateInput=z.infer<typeof issueCreateSchema>;
