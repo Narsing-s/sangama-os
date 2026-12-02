@@ -1,0 +1,1 @@
+# Contributing\n\nUse Node.js 20+ and npm 10+. Run npm install, npm run dev, npm run typecheck and npm run build. Keep pull requests focused, validate untrusted input, enforce authorization in the API, never commit secrets or real personal data, preserve accessibility and document schema changes with migrations. Describe tests, security impact and deployment steps in every PR.\n
