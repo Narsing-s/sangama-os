@@ -1,0 +1,1 @@
+# Monitoring\n\nReserved for OpenTelemetry instrumentation, Prometheus scrape configuration, Grafana dashboards, alert rules and operational runbooks. Do not expose metrics endpoints publicly without access controls.
