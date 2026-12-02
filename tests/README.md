@@ -1,0 +1,1 @@
+# Test suites\n\nAdd unit, integration, end-to-end and security tests alongside each domain feature. CI currently runs TypeScript checks and production builds. Do not treat build success as security or functional test coverage.
