@@ -53,7 +53,7 @@ export function buildApp() {
     });
   });
 
-  app.setErrorHandler((error, request, reply) => {
+  app.setErrorHandler((error: Error & { statusCode?: number }, request, reply) => {
     request.log.error({ err: error }, 'Request failed');
     const status = error.statusCode && error.statusCode >= 400 && error.statusCode < 500
       ? error.statusCode : 500;
