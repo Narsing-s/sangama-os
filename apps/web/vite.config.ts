@@ -1,0 +1,1 @@
+import {defineConfig} from 'vite'; import react from '@vitejs/plugin-react'; import {VitePWA} from 'vite-plugin-pwa'; export default defineConfig({plugins:[react(),VitePWA({registerType:'autoUpdate',manifest:{name:'Sangama OS',short_name:'Sangama',start_url:'/',display:'standalone',theme_color:'#102b2a',background_color:'#f5f7f4'}})],server:{port:5173}});
