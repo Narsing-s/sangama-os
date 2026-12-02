@@ -1,0 +1,1 @@
+# Docker infrastructure\n\nThe root docker-compose.yml currently provides PostgreSQL for local development. Add API and frontend production images only after environment handling, health checks, non-root users and immutable image builds are tested.
