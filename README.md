@@ -46,7 +46,7 @@ npm run validate
 
 Dashboard counts and example actions remain illustrative demo data. The create-action form saves a local draft only. The API validates issue input but returns `SERVICE_NOT_CONFIGURED` until verified authentication, server-derived tenant context and database persistence are implemented. The readiness endpoint intentionally returns HTTP 503 until those dependencies exist. A local draft is not a published issue.
 
-The tenant RLS migration is a security baseline, not a complete identity system. Apply it only with a trusted server-side transaction context and a database runtime role without `BYPASSRLS`.
+Community, volunteer and resource navigation currently explains the integration boundary; it does not create shared profiles, volunteer attendance, or resource reservations. Notifications and live maps are not enabled. The tenant RLS migration is a security baseline, not a complete identity system. Apply it only with a trusted server-side transaction context and a database runtime role without `BYPASSRLS`.
 
 ## Vercel
 
