@@ -1,0 +1,1 @@
+# Cloudflare Pages\n\nBuild the web workspace from the repository root and publish apps/web/dist. Configure the API HTTPS origin and CORS allowlist separately. Never place server secrets in Vite client environment variables. Review free-tier quotas and service policies before relying on free hosting.
