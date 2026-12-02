@@ -1,0 +1,1 @@
+# Database package\n\nPostgreSQL schema definitions, typed query access, migration tooling and transaction helpers will live here. The initial SQL migration is in database/migrations. Tenant RLS policies are a production gate.
