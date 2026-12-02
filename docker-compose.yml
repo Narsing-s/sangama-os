@@ -1,1 +1,17 @@
-services:\n  db:\n    image: postgres:16-alpine\n    restart: unless-stopped\n    environment:\n      POSTGRES_DB: sangama\n      POSTGRES_USER: sangama\n      POSTGRES_PASSWORD: sangama\n    ports: ["5432:5432"]\n    volumes: [sangama_pgdata:/var/lib/postgresql/data]\nvolumes:\n  sangama_pgdata:\n
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: sangama
+      POSTGRES_USER: sangama
+      POSTGRES_PASSWORD: sangama
+    ports: ["5432:5432"]
+    volumes: [sangama_pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sangama -d sangama"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  sangama_pgdata:
