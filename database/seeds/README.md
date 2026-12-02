@@ -1,0 +1,1 @@
+# Database seeds\n\nDevelopment-only sample records will be added with the first database-backed workflow. Never seed production with shared credentials or personal data.
