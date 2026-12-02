@@ -1,0 +1,1 @@
+# Shared UI package\n\nReserved for accessible, reusable design-system primitives shared by web surfaces. Keep components keyboard accessible, responsive and theme-aware.
