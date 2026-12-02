@@ -1,0 +1,1 @@
+export type IssueStatus='open'|'in_progress'|'review'|'resolved';export type IssuePriority='low'|'medium'|'high'|'urgent';export interface Issue{id:string;title:string;category:string;status:IssueStatus;priority:IssuePriority;location:string;createdAt:string}export const APP_NAME='Sangama OS';
