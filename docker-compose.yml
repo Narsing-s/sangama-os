@@ -1,0 +1,1 @@
+services:\n  db:\n    image: postgres:16-alpine\n    restart: unless-stopped\n    environment:\n      POSTGRES_DB: sangama\n      POSTGRES_USER: sangama\n      POSTGRES_PASSWORD: sangama\n    ports: ["5432:5432"]\n    volumes: [sangama_pgdata:/var/lib/postgresql/data]\nvolumes:\n  sangama_pgdata:\n
