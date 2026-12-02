@@ -1,0 +1,1 @@
+# Shared configuration\n\nReserved for reusable TypeScript, lint, formatting and build configuration. Keep defaults strict and consistent across workspaces.
