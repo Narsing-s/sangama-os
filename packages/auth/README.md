@@ -1,0 +1,1 @@
+# Authentication package\n\nReserved for session integration, identity adapters, server-side role checks and tenant membership resolution. No authentication provider is configured yet. Do not expose protected APIs until these controls are implemented.
